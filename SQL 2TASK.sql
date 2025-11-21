@@ -1,0 +1,74 @@
+--CREATE DATABASE CompanyDB
+
+USE CompanyDB
+
+CREATE TABLE Departments(
+Id INT PRIMARY KEY IDENTITY(1,1),
+Name NVARCHAR(50) NOT NULL,
+Location NVARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE Employees (
+Id INT PRIMARY KEY IDENTITY(1,1),
+FullName NVARCHAR(50) NOT NULL,
+Salary DECIMAL,
+DepartmentId INT,
+FOREIGN KEY (DepartmentId) REFERENCES Departments(Id)
+ON DELETE SET NULL
+);
+
+CREATE TABLE Projects(
+Id INT PRIMARY KEY IDENTITY(1,1),
+Title NVARCHAR(50) NOT NULL,
+Budget DECIMAL,
+ManagerId INT,
+FOREIGN KEY (ManagerId) REFERENCES Employees(Id) ON DELETE SET NULL
+);
+
+
+CREATE TABLE EmployeeProjects(
+EmployeeId INT FOREIGN KEY  REFERENCES Employees(Id) ON DELETE CASCADE,
+ProjectId INT FOREIGN KEY  REFERENCES Projects(Id) ON DELETE CASCADE,
+AssignedDate DATE,
+PRIMARY KEY(EmployeeId,ProjectId),
+);
+
+
+INSERT INTO Departments VALUES
+('FIZIKA','ESAS'),
+('MEXMATH','5-7'),
+('TETBIQ','1-4')
+
+
+INSERT INTO Employees VALUES
+('TEYMUR',2400,1),
+('NIHAT',200,2),
+('FERHAD',5000,3)
+
+
+INSERT INTO Projects VALUES
+('QAPI',2400,1),
+('POINT',200,2),
+('AVCI',5000,3)
+
+
+INSERT INTO EmployeeProjects(ProjectId,EmployeeId) VALUES
+(1,1),
+(2,2),
+(3,3)
+
+SELECT * FROM Projects
+SELECT * FROM Employees
+
+
+DELETE FROM Departments WHERE Id=1
+
+DELETE FROM Employees WHERE Id=2
+
+DELETE FROM Projects WHERE Id=3
+
+SELECT D.ID,
+D.Name,COUNT(E.Id) AS EMPLOYEECOUNT FROM Departments D
+JOIN Employees E ON E.DepartmentId=D.Id
+GROUP BY D.Id,D.Name
